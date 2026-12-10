@@ -44,6 +44,31 @@ public class Main {
                             + " - " + pago.getImporte() + " €");
                 }
             }
+
+            // H3: crear otro socio y moverle un pago del primero
+            Socio socioDestino = new Socio("Luis Gómez", "anual", "600333444");
+            servicio.guardarSocioConPagos(socioDestino);
+
+            Pago pagoMovido = socio.getPagos().get(0);
+            boolean movido = servicio.moverPago(pagoMovido.getId(), socioDestino.getId());
+            System.out.println("H3: pago " + pagoMovido.getId() + " movido a "
+                    + socioDestino.getNombre() + ": " + movido);
+            System.out.println("   " + pagoMovido.getFecha() + " - " + pagoMovido.getConcepto()
+                    + " - " + pagoMovido.getImporte() + " €");
+
+            // Si el pago o el socio de destino no existen, no cambia nada
+            System.out.println("H3: mover un pago inexistente devuelve "
+                    + servicio.moverPago(999999, socioDestino.getId()));
+            System.out.println("H3: mover a un socio inexistente devuelve "
+                    + servicio.moverPago(pagoMovido.getId(), 999999));
+
+            // Comprobar el resultado consultando las dos fichas
+            Socio fichaOrigen = servicio.buscarFichaCompleta(socio.getId());
+            Socio fichaDestino = servicio.buscarFichaCompleta(socioDestino.getId());
+            System.out.println("H3: " + fichaOrigen.getNombre() + " tiene ahora "
+                    + fichaOrigen.getPagos().size() + " pagos");
+            System.out.println("H3: " + fichaDestino.getNombre() + " tiene ahora "
+                    + fichaDestino.getPagos().size() + " pagos");
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.err.println("Error: " + e.getMessage());
         } finally {

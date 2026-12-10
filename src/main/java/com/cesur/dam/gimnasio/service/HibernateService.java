@@ -93,6 +93,47 @@ public class HibernateService {
     }
 
     /**
+     * Mueve un pago de un socio a otro conservando su fecha, concepto e importe.
+     * Si el pago o el socio de destino no existen, no cambia nada.
+     *
+     * @param idPago         id del pago que se quiere mover
+     * @param idSocioDestino id del socio que recibirá el pago
+     * @return true si se movió, false si el pago o el socio no existen
+     */
+    public boolean moverPago(int idPago, int idSocioDestino) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+
+            Pago pago = session.get(Pago.class, idPago);
+            Socio destino = session.get(Socio.class, idSocioDestino);
+
+            // Si alguno no existe, no se cambia nada
+            if (pago == null || destino == null) {
+                tx.rollback();
+                return false;
+            }
+
+            // Quitar el pago del socio original y añadirlo al destino
+            Socio origen = pago.getSocio();
+            origen.getPagos().remove(pago);
+            pago.setSocio(destino);          // lado propietario de la relación
+            destino.getPagos().add(pago);
+
+            tx.commit();
+            return true;
+        } catch (RuntimeException e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw new IllegalStateException("No se pudo mover el pago", e);
+        } finally {
+            session.close();
+        }
+    }
+
+    /**
      * Cierra la conexión con la base de datos.
      */
     public void cerrar() {
