@@ -1,6 +1,10 @@
 package com.cesur.dam.gimnasio.service;
 
+import com.cesur.dam.gimnasio.model.Pago;
+import com.cesur.dam.gimnasio.model.Socio;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 
 /**
@@ -13,7 +17,58 @@ public class HibernateService {
 
     public HibernateService() {
         // Lee hibernate.cfg.xml y construye la fábrica de sesiones
-        sessionFactory = new Configuration().configure().buildSessionFactory();
+        Configuration configuration = new Configuration().configure();
+
+        // Credenciales desde variables de entorno: no se guardan en el repositorio
+        String usuario = System.getenv("DB_USER");
+        String password = System.getenv("DB_PASSWORD");
+        if (usuario == null || usuario.isBlank() || password == null || password.isBlank()) {
+            throw new IllegalStateException(
+                    "Faltan las variables de entorno DB_USER y DB_PASSWORD");
+        }
+        configuration.setProperty("hibernate.connection.username", usuario);
+        configuration.setProperty("hibernate.connection.password", password);
+
+        sessionFactory = configuration.buildSessionFactory();
+    }
+
+    /**
+     * Guarda un socio nuevo junto con todos sus pagos en una sola transacción.
+     *
+     * @param socio socio con su lista de pagos ya rellena
+     */
+    public void guardarSocioConPagos(Socio socio) {
+        // Validar los datos obligatorios antes de guardar
+        if (socio == null) {
+            throw new IllegalArgumentException("El socio no puede ser null");
+        }
+        if (socio.getNombre() == null || socio.getNombre().isBlank()) {
+            throw new IllegalArgumentException("El nombre del socio es obligatorio");
+        }
+        if (socio.getPlan() == null || socio.getPlan().isBlank()) {
+            throw new IllegalArgumentException("El plan del socio es obligatorio");
+        }
+        for (Pago pago : socio.getPagos()) {
+            if (pago.getImporte() <= 0) {
+                throw new IllegalArgumentException("El importe del pago debe ser mayor que cero");
+            }
+        }
+
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            // cascade = ALL: al guardar el socio se guardan también sus pagos
+            session.persist(socio);
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw new IllegalStateException("No se pudo guardar el socio con sus pagos", e);
+        } finally {
+            session.close();
+        }
     }
 
     /**

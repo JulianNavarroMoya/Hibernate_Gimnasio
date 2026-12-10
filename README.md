@@ -39,8 +39,22 @@ CREATE TABLE pago (
 ## Configuración
 
 La conexión se configura en `src/main/resources/hibernate.cfg.xml`.
-El repositorio incluye credenciales de ejemplo (`root` / `CAMBIAR`).
-Para ejecutar en local, cambia la contraseña en ese fichero, pero **no subas ese cambio al repositorio**.
+El usuario y la contraseña **no** están en el fichero: se leen de las variables de entorno `DB_USER` y `DB_PASSWORD`.
+
+En IntelliJ IDEA:
+
+1. Abre `Run → Edit Configurations…` y selecciona `Main`.
+2. En `Environment variables`, añade:
+   - `DB_USER` = tu usuario de MySQL (por ejemplo `root`)
+   - `DB_PASSWORD` = tu contraseña de MySQL
+
+También puedes definirlas en la terminal antes de ejecutar:
+
+```powershell
+$env:DB_USER = "root"
+$env:DB_PASSWORD = "tu_contraseña"
+mvn compile
+```
 
 ## Ejecución
 

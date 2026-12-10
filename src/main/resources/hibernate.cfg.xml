@@ -9,9 +9,8 @@
         <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
         <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/gimnasio?serverTimezone=UTC&amp;useSSL=false&amp;allowPublicKeyRetrieval=true</property>
 
-        <!-- Credenciales de ejemplo: cambia la contraseña en local y no la subas al repositorio -->
-        <property name="hibernate.connection.username">root</property>
-        <property name="hibernate.connection.password">CAMBIAR</property>
+        <!-- El usuario y la contraseña NO se guardan aquí:
+             HibernateService los lee de las variables de entorno DB_USER y DB_PASSWORD -->
 
         <!-- Dialecto de MySQL -->
         <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
