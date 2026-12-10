@@ -159,6 +159,40 @@ public class HibernateService {
     }
 
     /**
+     * Elimina un pago de su socio y de la base de datos.
+     *
+     * @param idPago id del pago que se quiere eliminar
+     * @return true si se eliminó, false si el pago no existe
+     */
+    public boolean eliminarPago(int idPago) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+
+            Pago pago = session.get(Pago.class, idPago);
+            if (pago == null) {
+                tx.rollback();
+                return false;
+            }
+
+            // Quitarlo de la lista del socio y borrarlo de la base de datos
+            pago.getSocio().getPagos().remove(pago);
+            session.remove(pago);
+
+            tx.commit();
+            return true;
+        } catch (RuntimeException e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw new IllegalStateException("No se pudo eliminar el pago", e);
+        } finally {
+            session.close();
+        }
+    }
+
+    /**
      * Cierra la conexión con la base de datos.
      */
     public void cerrar() {

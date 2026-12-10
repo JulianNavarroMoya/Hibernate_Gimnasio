@@ -66,10 +66,10 @@ public class Main {
             // Comprobar el resultado consultando las dos fichas
             Socio fichaOrigen = servicio.buscarFichaCompleta(socio.getId());
             Socio fichaDestino = servicio.buscarFichaCompleta(socioDestino.getId());
-            System.out.println("H3: " + fichaOrigen.getNombre() + " tiene ahora "
-                    + fichaOrigen.getPagos().size() + " pagos");
-            System.out.println("H3: " + fichaDestino.getNombre() + " tiene ahora "
-                    + fichaDestino.getPagos().size() + " pagos");
+            System.out.println("H3: " + fichaOrigen.getNombre() + " tiene ahora estos pagos: "
+                    + fichaOrigen.getPagos().size());
+            System.out.println("H3: " + fichaDestino.getNombre() + " tiene ahora estos pagos: "
+                    + fichaDestino.getPagos().size());
 
             // H4: pagos que superan un importe mínimo, de mayor a menor
             double importeMinimo = 30.00;
@@ -83,6 +83,18 @@ public class Main {
                 System.out.println("   " + pago.getFecha() + " - " + pago.getConcepto()
                         + " - " + pago.getImporte() + " € - " + pago.getSocio().getNombre());
             }
+
+            // H5: eliminar un pago del socio (el que le queda a Ana)
+            int idPagoEliminar = fichaOrigen.getPagos().get(0).getId();
+            boolean eliminado = servicio.eliminarPago(idPagoEliminar);
+            System.out.println("H5: pago " + idPagoEliminar + " eliminado: " + eliminado);
+
+            // Comprobar en la base de datos que ya no queda ese pago
+            Socio fichaSinPago = servicio.buscarFichaCompleta(socio.getId());
+            System.out.println("H5: " + fichaSinPago.getNombre() + " tiene ahora estos pagos: "
+                    + fichaSinPago.getPagos().size());
+            System.out.println("H5: eliminar un pago inexistente devuelve "
+                    + servicio.eliminarPago(999999));
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.err.println("Error: " + e.getMessage());
         } finally {
