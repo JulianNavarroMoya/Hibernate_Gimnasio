@@ -7,10 +7,7 @@
 
         <!-- Conexión con MySQL local -->
         <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/gimnasio?serverTimezone=UTC&amp;useSSL=false&amp;allowPublicKeyRetrieval=true</property>
-
-        <!-- El usuario y la contraseña NO se guardan aquí:
-             HibernateService los lee de las variables de entorno DB_USER y DB_PASSWORD -->
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3309/ad?serverTimezone=UTC&amp;useSSL=false&amp;allowPublicKeyRetrieval=true</property>
 
         <!-- Dialecto de MySQL -->
         <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>

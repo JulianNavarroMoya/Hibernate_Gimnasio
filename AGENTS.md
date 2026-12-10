@@ -64,11 +64,12 @@ CREATE TABLE pago (
 
 ## 2. Tecnologías
 
-* Java JDK: [RELLENAR: versión]
-* Maven: [RELLENAR: versión]
-* Hibernate ORM (`hibernate-core`): [RELLENAR: versión] (enunciado)
-* Driver MySQL (MySQL Connector/J): [RELLENAR: versión]
-* Base de datos: MySQL local, base de datos `gimnasio`
+* Java JDK: 27 (OpenJDK)
+* Maven: 3.9.16 (el incluido en IntelliJ IDEA)
+* Hibernate ORM (`hibernate-core`): 7.4.13.Final (enunciado)
+* Driver MySQL (MySQL Connector/J): 26.10.0
+* Lombok: 1.18.48
+* Base de datos: MySQL local (MySQL 8), base de datos `gimnasio`
 * IDE: IntelliJ IDEA
 
 Maven aparece en los apuntes (T2, apartado 1). Hibernate **no aparece en los apuntes**: lo pide el enunciado de esta práctica.

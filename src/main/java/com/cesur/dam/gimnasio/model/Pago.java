@@ -37,7 +37,6 @@ public class Pago {
     @Column(name = "importe", nullable = false)
     private double importe;
 
-    // Lado propietario de la relación: aquí está la columna socio_id
     @ManyToOne
     @JoinColumn(name = "socio_id", nullable = false)
     private Socio socio;
