@@ -5,6 +5,7 @@ import com.cesur.dam.gimnasio.model.Socio;
 import com.cesur.dam.gimnasio.service.HibernateService;
 
 import java.time.LocalDate;
+import java.util.List;
 
 /**
  * Clase principal desde la que se prueban las historias H1 a H5.
@@ -19,7 +20,7 @@ public class Main {
             // H1: guardar un socio nuevo con dos pagos en una sola operación
             Socio socio = new Socio("Ana Pérez", "mensual", "600111222");
             Pago pago1 = new Pago(LocalDate.of(2026, 1, 10), "Cuota enero", 35.00, socio);
-            Pago pago2 = new Pago(LocalDate.of(2026, 2, 10), "Cuota febrero", 35.00, socio);
+            Pago pago2 = new Pago(LocalDate.of(2026, 2, 10), "Cuota febrero", 45.00, socio);
             socio.getPagos().add(pago1);
             socio.getPagos().add(pago2);
 
@@ -69,6 +70,19 @@ public class Main {
                     + fichaOrigen.getPagos().size() + " pagos");
             System.out.println("H3: " + fichaDestino.getNombre() + " tiene ahora "
                     + fichaDestino.getPagos().size() + " pagos");
+
+            // H4: pagos que superan un importe mínimo, de mayor a menor
+            double importeMinimo = 30.00;
+            List<Pago> pagosAltos = servicio.pagosAltos(importeMinimo);
+            System.out.println("H4: pagos con importe mayor que " + importeMinimo
+                    + " € (de mayor a menor):");
+            if (pagosAltos.isEmpty()) {
+                System.out.println("   No hay pagos por encima de ese importe.");
+            }
+            for (Pago pago : pagosAltos) {
+                System.out.println("   " + pago.getFecha() + " - " + pago.getConcepto()
+                        + " - " + pago.getImporte() + " € - " + pago.getSocio().getNombre());
+            }
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.err.println("Error: " + e.getMessage());
         } finally {

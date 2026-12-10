@@ -7,6 +7,8 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 
+import java.util.List;
+
 /**
  * Servicio de acceso a datos con Hibernate.
  * Abre la conexión con la base de datos a partir de hibernate.cfg.xml.
@@ -128,6 +130,29 @@ public class HibernateService {
                 tx.rollback();
             }
             throw new IllegalStateException("No se pudo mover el pago", e);
+        } finally {
+            session.close();
+        }
+    }
+
+    /**
+     * Devuelve los pagos cuyo importe supera el mínimo indicado,
+     * ordenados de mayor a menor importe.
+     *
+     * @param importeMinimo importe mínimo (el pago debe ser mayor que este valor)
+     * @return lista de pagos ordenada de mayor a menor (nunca null)
+     */
+    public List<Pago> pagosAltos(double importeMinimo) {
+        Session session = sessionFactory.openSession();
+        try {
+            // join fetch para poder mostrar el nombre del socio fuera de la sesión
+            String hql = "select p from Pago p join fetch p.socio "
+                    + "where p.importe > :importe order by p.importe desc";
+            return session.createQuery(hql, Pago.class)
+                    .setParameter("importe", importeMinimo)
+                    .list();
+        } catch (RuntimeException e) {
+            throw new IllegalStateException("No se pudieron listar los pagos altos", e);
         } finally {
             session.close();
         }
