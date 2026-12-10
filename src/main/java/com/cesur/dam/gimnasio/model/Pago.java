@@ -8,6 +8,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
@@ -16,6 +19,9 @@ import java.time.LocalDate;
  */
 @Entity
 @Table(name = "pago")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Pago {
 
     @Id
@@ -36,54 +42,10 @@ public class Pago {
     @JoinColumn(name = "socio_id", nullable = false)
     private Socio socio;
 
-    // Constructor vacío obligatorio para Hibernate
-    public Pago() {
-    }
-
     public Pago(LocalDate fecha, String concepto, double importe, Socio socio) {
         this.fecha = fecha;
         this.concepto = concepto;
         this.importe = importe;
-        this.socio = socio;
-    }
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public LocalDate getFecha() {
-        return fecha;
-    }
-
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
-    }
-
-    public String getConcepto() {
-        return concepto;
-    }
-
-    public void setConcepto(String concepto) {
-        this.concepto = concepto;
-    }
-
-    public double getImporte() {
-        return importe;
-    }
-
-    public void setImporte(double importe) {
-        this.importe = importe;
-    }
-
-    public Socio getSocio() {
-        return socio;
-    }
-
-    public void setSocio(Socio socio) {
         this.socio = socio;
     }
 }

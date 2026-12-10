@@ -7,6 +7,7 @@ Práctica de Hibernate para la gestión de socios y pagos de un gimnasio.
 - Java 27
 - Maven
 - Hibernate ORM 7.4.13.Final
+- Lombok 1.18.48
 - MySQL Connector/J 26.10.0
 - MySQL local, base de datos `gimnasio`
 
