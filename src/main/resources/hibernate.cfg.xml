@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Conexión con MySQL local -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/gimnasio?serverTimezone=UTC&amp;useSSL=false&amp;allowPublicKeyRetrieval=true</property>
+
+        <!-- Credenciales de ejemplo: cambia la contraseña en local y no la subas al repositorio -->
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">CAMBIAR</property>
+
+        <!-- Dialecto de MySQL -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!-- Mostrar las consultas SQL por consola -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Las tablas ya existen: Hibernate no las crea ni las modifica -->
+        <property name="hibernate.hbm2ddl.auto">none</property>
+
+        <!-- Entidades mapeadas -->
+        <mapping class="com.cesur.dam.gimnasio.model.Socio"/>
+        <mapping class="com.cesur.dam.gimnasio.model.Pago"/>
+
+    </session-factory>
+</hibernate-configuration>
