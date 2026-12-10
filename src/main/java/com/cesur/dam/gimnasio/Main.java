@@ -12,8 +12,10 @@ import java.time.LocalDate;
 public class Main {
 
     public static void main(String[] args) {
-        HibernateService servicio = new HibernateService();
+        HibernateService servicio = null;
         try {
+            servicio = new HibernateService();
+
             // H1: guardar un socio nuevo con dos pagos en una sola operación
             Socio socio = new Socio("Ana Pérez", "mensual", "600111222");
             Pago pago1 = new Pago(LocalDate.of(2026, 1, 10), "Cuota enero", 35.00, socio);
@@ -29,10 +31,25 @@ public class Main {
                 System.out.println("   Pago id " + pago.getId() + ": " + pago.getConcepto()
                         + " (" + pago.getImporte() + " €)");
             }
+
+            // H2: ficha completa del socio con todos sus pagos
+            Socio ficha = servicio.buscarFichaCompleta(socio.getId());
+            if (ficha == null) {
+                System.out.println("H2: no existe el socio con id " + socio.getId());
+            } else {
+                System.out.println("H2: ficha de " + ficha.getNombre()
+                        + " (plan " + ficha.getPlan() + ", teléfono " + ficha.getTelefono() + ")");
+                for (Pago pago : ficha.getPagos()) {
+                    System.out.println("   " + pago.getFecha() + " - " + pago.getConcepto()
+                            + " - " + pago.getImporte() + " €");
+                }
+            }
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.err.println("Error: " + e.getMessage());
         } finally {
-            servicio.cerrar();
+            if (servicio != null) {
+                servicio.cerrar();
+            }
         }
     }
 }

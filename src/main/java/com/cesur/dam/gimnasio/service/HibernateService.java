@@ -72,6 +72,27 @@ public class HibernateService {
     }
 
     /**
+     * Devuelve la ficha completa de un socio con todos sus pagos.
+     *
+     * @param idSocio id del socio que se quiere consultar
+     * @return el socio con sus pagos cargados, o null si no existe
+     */
+    public Socio buscarFichaCompleta(int idSocio) {
+        Session session = sessionFactory.openSession();
+        try {
+            // join fetch: carga los pagos dentro de la sesión (si no, llegarían vacíos)
+            String hql = "select distinct s from Socio s left join fetch s.pagos where s.id = :id";
+            return session.createQuery(hql, Socio.class)
+                    .setParameter("id", idSocio)
+                    .uniqueResult();
+        } catch (RuntimeException e) {
+            throw new IllegalStateException("No se pudo buscar la ficha del socio", e);
+        } finally {
+            session.close();
+        }
+    }
+
+    /**
      * Cierra la conexión con la base de datos.
      */
     public void cerrar() {
